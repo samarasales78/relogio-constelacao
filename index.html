@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relógio Constelação</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #youtube-player {
+      display: none;
+    }
+    #toggle-music {
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      z-index: 1000;
+      padding: 10px 15px;
+      background-color: #000000aa;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    #toggle-music:hover {
+      background-color: #222;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="digital-clock"></div>
+
+  <iframe
+    id="youtube-player"
+    src="https://www.youtube.com/embed/LpGx4uqtvgs?enablejsapi=1&loop=1&playlist=LpGx4uqtvgs&controls=0&mute=1&autoplay=1"
+    allow="autoplay"
+    allowfullscreen
+  ></iframe>
+
+  <button id="toggle-music">🔈 Ligar música</button>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    let player;
+    let musicOn = false;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('youtube-player', {
+        events: {
+          onReady: () => {
+            // player inicia mudo para não ser bloqueado
+            player.mute();
+            player.playVideo();
+          }
+        }
+      });
+    }
+
+    document.getElementById("toggle-music").addEventListener("click", () => {
+      if (!player) return;
+
+      if (musicOn) {
+        player.mute();
+        document.getElementById("toggle-music").textContent = "🔈 Ligar música";
+        musicOn = false;
+      } else {
+        player.unMute();
+        player.playVideo(); // garante que vai tocar ao ligar
+        document.getElementById("toggle-music").textContent = "🔇 Desligar música";
+        musicOn = true;
+      }
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

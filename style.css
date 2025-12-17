@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  z-index: 0;
+}
+
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+}
+
+#digital-clock {
+  position: absolute;
+  bottom: 40px;
+  left: 20px;
+  font-size: 1.3rem;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 8px 12px;
+  border-radius: 10px;
+  z-index: 0;
+}
+
+#toggle-music {
+  position: fixed;
+  bottom: 200; 
+  right: 20px;
+  z-index: 1000;
+  padding: 5px 8px;
+  background-color: #000000aa;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  display: inline-block;
+  width: auto;
+}
